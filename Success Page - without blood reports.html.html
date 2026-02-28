@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Payment Confirmed — The DMK</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0A2540;
+    --teal: #0EA5A4;
+    --teal-dark: #0B7F7E;
+    --offwhite: #F8FAFC;
+    --slate: #0F172A;
+    --slate-mid: #334155;
+    --slate-muted: #64748B;
+    --gray-border: #E2E8F0;
+    --gold: #C8A24A;
+    --gold-light: #F5E6C8;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--offwhite);
+    color: var(--slate);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── TOP NAV ── */
+  nav {
+    background: var(--navy);
+    padding: 18px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .nav-logo {
+    font-family: 'DM Serif Display', serif;
+    color: #fff;
+    font-size: 1.25rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .nav-logo span { color: var(--teal); }
+
+  /* ── GOLD STRIP ── */
+  .gold-strip {
+    background: var(--gold);
+    text-align: center;
+    padding: 10px 20px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--navy);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--navy);
+    padding: 64px 24px 72px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 60% 60% at 50% 110%, rgba(14,165,164,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .confirm-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(14,165,164,0.15);
+    border: 1px solid rgba(14,165,164,0.4);
+    border-radius: 999px;
+    padding: 6px 18px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--teal);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+    animation: fadeDown 0.5s ease both;
+  }
+  .confirm-badge svg { width: 14px; height: 14px; }
+
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    color: #fff;
+    line-height: 1.15;
+    margin-bottom: 16px;
+    animation: fadeDown 0.6s 0.1s ease both;
+  }
+  .hero h1 .check-icon {
+    display: inline-block;
+    animation: popIn 0.5s 0.5s cubic-bezier(0.34,1.56,0.64,1) both;
+  }
+  .hero p.subtitle {
+    font-size: 1.05rem;
+    color: rgba(255,255,255,0.75);
+    max-width: 480px;
+    margin: 0 auto;
+    line-height: 1.6;
+    animation: fadeDown 0.6s 0.2s ease both;
+  }
+
+  /* ── MAIN CONTENT ── */
+  main {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 48px 20px 72px;
+  }
+
+  /* ── STEP CARD ── */
+  .step-card {
+    background: #fff;
+    border: 1px solid var(--gray-border);
+    border-radius: 16px;
+    padding: 36px 32px;
+    margin-bottom: 24px;
+    position: relative;
+    transition: border-color 0.25s, box-shadow 0.25s;
+    animation: fadeUp 0.5s 0.3s ease both;
+  }
+  .step-card:hover {
+    border-color: var(--teal);
+    box-shadow: 0 8px 32px rgba(14,165,164,0.1);
+  }
+  .step-card.step-2 { animation-delay: 0.45s; }
+
+  .step-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    background: var(--navy);
+    color: #fff;
+    font-weight: 700;
+    font-size: 0.85rem;
+    border-radius: 50%;
+    margin-bottom: 18px;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .step-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .step-label::after {
+    content: '';
+    flex: 1;
+    height: 2px;
+    background: var(--teal);
+    opacity: 0.25;
+    border-radius: 999px;
+  }
+
+  .step-card h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.55rem;
+    color: var(--navy);
+    margin-bottom: 10px;
+    line-height: 1.25;
+  }
+  .step-card p.desc {
+    color: var(--slate-mid);
+    font-size: 0.95rem;
+    line-height: 1.65;
+    margin-bottom: 28px;
+  }
+
+  /* ── CTA BUTTON ── */
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: var(--teal);
+    color: #fff;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    padding: 16px 36px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+    width: 100%;
+    letter-spacing: 0.01em;
+    box-shadow: 0 4px 20px rgba(14,165,164,0.25);
+  }
+  .btn-primary:hover {
+    background: var(--teal-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 28px rgba(14,165,164,0.3);
+  }
+  .btn-primary svg { width: 18px; height: 18px; flex-shrink: 0; }
+
+  .form-embed-wrapper {
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--gray-border);
+    background: var(--offwhite);
+  }
+  .form-embed-wrapper iframe {
+    display: block;
+    border-radius: 10px;
+  }
+
+  
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--slate-muted);
+    margin-top: 12px;
+  }
+
+  /* ── TIMELINE ── */
+  .timeline { list-style: none; padding: 0; }
+  .timeline li {
+    display: flex;
+    gap: 16px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--gray-border);
+    align-items: flex-start;
+  }
+  .timeline li:last-child { border-bottom: none; }
+
+  .tl-icon {
+    width: 28px;
+    height: 28px;
+    background: rgba(14,165,164,0.1);
+    border-radius: 50%;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 1px;
+  }
+  .tl-icon svg { width: 14px; height: 14px; color: var(--teal); }
+
+  .tl-text strong {
+    display: block;
+    font-size: 0.93rem;
+    font-weight: 600;
+    color: var(--slate);
+    margin-bottom: 3px;
+    line-height: 1.35;
+  }
+  .tl-text span {
+    font-size: 0.83rem;
+    color: var(--slate-muted);
+    line-height: 1.5;
+  }
+
+  /* ── SUPPORT CARD ── */
+  .support-card {
+    background: var(--navy);
+    border-radius: 14px;
+    padding: 28px 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    animation: fadeUp 0.5s 0.55s ease both;
+  }
+  .support-card .s-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 4px;
+  }
+  .support-card h3 {
+    font-family: 'DM Serif Display', serif;
+    color: #fff;
+    font-size: 1.2rem;
+    margin-bottom: 6px;
+  }
+  .support-card p {
+    color: rgba(255,255,255,0.65);
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+  .support-card .email-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-top: 6px;
+  }
+  .support-card .email-row svg { width: 16px; height: 16px; color: var(--teal); flex-shrink: 0; }
+  .support-card .email-row span { font-size: 0.88rem; color: rgba(255,255,255,0.85); line-height: 1.45; }
+  .support-card .email-row strong { color: #fff; font-weight: 600; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--navy);
+    padding: 24px;
+    text-align: center;
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.35);
+    letter-spacing: 0.03em;
+  }
+  footer span { color: rgba(255,255,255,0.6); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes popIn {
+    from { opacity: 0; transform: scale(0.4) rotate(-20deg); }
+    to   { opacity: 1; transform: scale(1) rotate(0); }
+  }
+
+  @media (max-width: 480px) {
+    .step-card { padding: 26px 20px; }
+    .support-card { padding: 24px 20px; }
+    nav { padding: 16px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">The <span>DMK</span></div>
+</nav>
+
+<!-- GOLD STRIP -->
+<div class="gold-strip">🔒 Secure Payment Confirmed — Your spot is reserved</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="confirm-badge">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 8 6.5 11.5 13 4.5"/></svg>
+    Order Successful
+  </div>
+  <h1>Payment Confirmed <span class="check-icon">✅</span></h1>
+  <p class="subtitle">Next step: answer a quick form to get your <em>exact</em> blood test list.</p>
+</section>
+
+<!-- MAIN -->
+<main>
+
+  <!-- STEP 1 -->
+  <div class="step-card">
+    <div class="step-number">1</div>
+    <div class="step-label">Action Required Now</div>
+    <h2>Fill This 2-Minute Form</h2>
+    <p class="desc">This helps us recommend the right tests based on your goal and context — so your plan is built around <em>your</em> body, not a generic template.</p>
+    <div class="form-embed-wrapper">
+      <iframe src="https://puzzled-kileskus-dd0.notion.site/ebd//31495643630180c3b6a1d7e3381fd1bb" width="100%" height="600" frameborder="0" allowfullscreen></iframe>
+    </div>
+  </div>
+
+  <!-- STEP 2 -->
+  <div class="step-card step-2">
+    <div class="step-number">2</div>
+    <div class="step-label">What Happens Next</div>
+    <h2>Your Roadmap After Submitting</h2>
+
+    <ul class="timeline">
+      <li>
+        <div class="tl-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+        </div>
+        <div class="tl-text">
+          <strong>Blood test list sent to your email</strong>
+          <span>After form submission — arrives within 24 hours with the exact tests to get done.</span>
+        </div>
+      </li>
+      <li>
+        <div class="tl-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg>
+        </div>
+        <div class="tl-text">
+          <strong>Get the tests done</strong>
+          <span>Head to any diagnostic lab near you. The email will list everything clearly.</span>
+        </div>
+      </li>
+      <li>
+        <div class="tl-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+        </div>
+        <div class="tl-text">
+          <strong>Upload your reports within 7 days</strong>
+          <span>The upload link is included in the same email with your test list — simple one-click upload.</span>
+        </div>
+      </li>
+      <li>
+        <div class="tl-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><M/><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        </div>
+        <div class="tl-text">
+          <strong>Your Phase 1 Plan arrives</strong>
+          <span>Within 48 business hours of your report upload being confirmed — personalised and ready to start.</span>
+        </div>
+      </li>
+    </ul>
+  </div>
+
+  <!-- SUPPORT -->
+  <div class="support-card">
+    <div class="s-label">Need Help?</div>
+    <h3>We've got you covered</h3>
+    <p>If you have any questions about the blood test list or the process, reach out and we'll get back to you quickly.</p>
+    <div class="email-row">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+      <span>Email <strong>"TEST LIST HELP"</strong> to <strong>thedmkcompany@gmail.com</strong></span>
+    </div>
+  </div>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <span>© 2025 THEDMK (OPC) Private Limited</span> · All rights reserved
+</footer>
+
+</body>
+</html>
